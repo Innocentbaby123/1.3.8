@@ -10,6 +10,19 @@ The starter has no roller selection, no betting, no money tracking, and no compu
 
 Answer the 5 questions in the coments.
 Make a truth table for the point loop (rolled the point? rolled a 7? keep rolling?).
+
+TRUTH TABLE:
+A = roll == point
+B = roll == 7
+
+A	  B	  A OR B	NOT (A OR B)	NOT A AND NOT B	Result
+
+T	  T	    T	      F	              F	          Can't happen (point is never 7)
+T	  F	    T	      F	              F	          Stop, win
+F	  T	    T	      F		            F	          Stop, lose
+F	  F	    F	      T		            T	          Keep rolling
+
+
 3. Finish the starter TODOs
 
 Scanner, dice rolls, win/lose logic, the De Morgan loop, and .equals().
