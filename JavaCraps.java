@@ -9,6 +9,8 @@ you need a random number generator for the dice, variables for the sum and the p
 
 where does demorgan's law apply?
 it applies to the keep-rolling loop condition, where !(roll == point || roll == 7) is the same as roll != point && roll != 7.
+
+Mr Baez the truth table is in the readme
 */
 import java.util.Scanner;
 
@@ -21,6 +23,7 @@ public class JavaCraps {
         // Step 5: both sides start with $100
         int playerMoney = 100;
         int computerMoney = 100;
+        // false when player quits
         boolean keepPlaying = true;
         System.out.println("🎲 Welcome to Street Craps! 🎲");
         
@@ -30,6 +33,7 @@ public class JavaCraps {
             // both roll to see who is the Roller
             System.out.println("Press Enter to roll to see who is the Roler...");
             input.nextLine();
+            // roll two dice
             int playerRoll = (int)(Math.random() * 6) + 1 + (int)(Math.random() * 6) + 1;
             int computerRoll = (int)(Math.random() * 6) + 1 + (int)(Math.random() * 6) + 1;
             System.out.println("You rollled a " + playerRoll + ", the Computor rolled a " + computerRoll);
@@ -58,7 +62,10 @@ public class JavaCraps {
             int bet;
             if (roller.equals("Player")) {
                 System.out.print("Enter your bet ($1 - $" + maxBet + "): ");
-                bet = Integer.parseInt(input.nextLine().trim());
+                // turn text into number
+                bet = input.nextInt();
+                input.nextLine();
+                // force player to be in max bet range
                 if (bet > maxBet) {
                     bet = maxBet;
                 }
@@ -66,9 +73,11 @@ public class JavaCraps {
                     bet = 1;
                 }
             } else {
+                // computer picks random bet
                 bet = (int)(Math.random() * maxBet) + 1;
                 System.out.println("The Computor bets $" + bet + ".");
             }
+            // pot is 2x bet
             System.out.println("Bet is matched. The pot is $" + (bet * 2) + ".");
             System.out.println("Press Enter to roll the Come Out roll...");
             input.nextLine();
@@ -78,7 +87,7 @@ public class JavaCraps {
             // Remember Math.random() returns a double from 0.0 to 0.999... 
             // You must cast it to an (int) and shift the range to 1-6.
             
-            
+            // makes each dice 1 to 6
             int die1 = (int)(Math.random() * 6) + 1;
             int die2 = (int)(Math.random() * 6) + 1;
             int comeOutRoll = die1 + die2;
@@ -92,6 +101,7 @@ public class JavaCraps {
                 System.out.println("Pass! The Roler wins the come out roll!");
                 rollerWins = true;
             } 
+            // 2, 3, 12 = Craps
             else if (comeOutRoll == 2 || comeOutRoll == 3 || comeOutRoll == 12) {
                 System.out.println("Craps! The Roler loses.");
                 rollerWins = false;
@@ -107,6 +117,7 @@ public class JavaCraps {
                 // Write a while loop condition that continues rolling as long as:
                 // currentRoll is NOT the point AND currentRoll is NOT 7.
                 // HINT: Use De Morgan's Law format: !(a || b) instead of (!a && !b)
+                // DeMorgan: !(a or b) = !a and !b
                 boolean dcondition = !(currentRoll == point || currentRoll == 7);
                     while (dcondition) {
                     System.out.println("Press Enter to roll for the point...");
@@ -117,6 +128,7 @@ public class JavaCraps {
                     currentRoll = die1 + die2;
                     
                     System.out.println("You rolled a " + currentRoll);
+                    // update check each roll
                     dcondition = !(currentRoll == point || currentRoll == 7);
                 }
                 
@@ -130,7 +142,8 @@ public class JavaCraps {
                 }
             }            
             // Pass wins go to the Roller, Crap and 7 Out wins go to the other side
-            if (rollerWins == roller.equals("Player")) {
+            // pay winner
+            if ((roller.equals("Player") && rollerWins) || (roller.equals("Computer") && !rollerWins)) {
                 playerMoney = playerMoney + bet;
                 computerMoney = computerMoney - bet;
                 System.out.println("You win the $" + (bet * 2) + " pot!");
@@ -139,6 +152,7 @@ public class JavaCraps {
                 computerMoney = computerMoney + bet;
                 System.out.println("The Computor wins the $" + (bet * 2) + " pot!");
             }
+            // show money
             System.out.println("Player: $" + playerMoney + " / Computor: $" + computerMoney);
             System.out.print("\nDo you want to play again? (yes/no): ");
             String response = input.nextLine();
@@ -146,11 +160,12 @@ public class JavaCraps {
             // TODO 5: String .equals() method
             // We cannot use == to compare Strings in Java because they are Objects.
             // Update the condition below to check if 'response' equals "yes".
+            // .equals() checks text on if to keep playing, and if not exactly yes it set keepPlaying to false and prints a bye message.
             if (response.equals("yes")) {
                 keepPlaying = true;
             } else {
                 keepPlaying = false;
-                System.out.println("Thanks for playing!");
+                System.out.println("Thanks for playing bye.");
             }
         }
         // Step 7: say if broke
@@ -159,6 +174,7 @@ public class JavaCraps {
         } else if (computerMoney <= 0) {
             System.out.println("The Computor is broke! You win.");
         }
+        // close scanner
         input.close();
     }
 }
