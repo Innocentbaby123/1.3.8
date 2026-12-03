@@ -25,6 +25,30 @@ public class JavaCraps {
         // Main game loop
         while (keepPlaying) {
             System.out.println("\n--- NEW ROUND ---");
+            // both roll to see who is the Roller
+            System.out.println("Press Enter to roll to see who is the Roler...");
+            input.nextLine();
+            int playerRoll = (int)(Math.random() * 6) + 1 + (int)(Math.random() * 6) + 1;
+            int computerRoll = (int)(Math.random() * 6) + 1 + (int)(Math.random() * 6) + 1;
+            System.out.println("You rollled a " + playerRoll + ", the Computor rolled a " + computerRoll);
+
+            // if its a tie, roll agian
+            if (playerRoll == computerRoll) {
+                System.out.println("Its a tie! Roll agian.");
+                input.nextLine();
+                playerRoll = (int)(Math.random() * 6) + 1 + (int)(Math.random() * 6) + 1;
+                computerRoll = (int)(Math.random() * 6) + 1 + (int)(Math.random() * 6) + 1;
+                System.out.println("You roled a " + playerRoll + ", the Computor rolled a " + computerRoll);
+            }
+
+            // whoever rolled higher is the Roller
+            String roller;
+            if (playerRoll > computerRoll) {
+                roller = "Player";
+            } else {
+                roller = "Computer";
+            }
+            System.out.println("The " + roller + " is the Roler!");
             System.out.println("Press Enter to roll the Come Out roll...");
             input.nextLine();
             
