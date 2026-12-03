@@ -25,7 +25,7 @@ public class JavaCraps {
         System.out.println("🎲 Welcome to Street Craps! 🎲");
         
         // Main game loop
-        while (keepPlaying) {
+        while (keepPlaying && playerMoney > 0 && computerMoney > 0) {
             System.out.println("\n--- NEW ROUND ---");
             // both roll to see who is the Roller
             System.out.println("Press Enter to roll to see who is the Roler...");
@@ -153,7 +153,12 @@ public class JavaCraps {
                 System.out.println("Thanks for playing!");
             }
         }
-        
+        // Step 7: say if broke
+        if (playerMoney <= 0) {
+            System.out.println("You is broke! The Computor wins.");
+        } else if (computerMoney <= 0) {
+            System.out.println("The Computor is broke! You win.");
+        }
         input.close();
     }
 }
