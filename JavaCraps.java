@@ -18,7 +18,9 @@ public class JavaCraps {
         // TODO 1: Object Creation 
         // Instantiate a new Scanner object named 'input' to read from System.in
         Scanner input = new Scanner(System.in);
-        
+        // Step 5: both sides start with $100
+        int playerMoney = 100;
+        int computerMoney = 100;
         boolean keepPlaying = true;
         System.out.println("🎲 Welcome to Street Craps! 🎲");
         
@@ -49,6 +51,25 @@ public class JavaCraps {
                 roller = "Computer";
             }
             System.out.println("The " + roller + " is the Roler!");
+            // Roller sets bet, other side matches it
+            // cant bet more than the poorer side has
+            //min to see who is poorer, max bet = that
+            int maxBet = Math.min(playerMoney, computerMoney);
+            int bet;
+            if (roller.equals("Player")) {
+                System.out.print("Enter your bet ($1 - $" + maxBet + "): ");
+                bet = Integer.parseInt(input.nextLine().trim());
+                if (bet > maxBet) {
+                    bet = maxBet;
+                }
+                if (bet < 1) {
+                    bet = 1;
+                }
+            } else {
+                bet = (int)(Math.random() * maxBet) + 1;
+                System.out.println("The Computor bets $" + bet + ".");
+            }
+            System.out.println("Bet is matched. The pot is $" + (bet * 2) + ".");
             System.out.println("Press Enter to roll the Come Out roll...");
             input.nextLine();
             
@@ -67,9 +88,13 @@ public class JavaCraps {
             // Write the logic to check for a Pass (7 or 11) or a Crap (2, 3, or 12)
             if (comeOutRoll == 7 || comeOutRoll == 11) {
                 System.out.println("Pass! You win the come out roll!");
+                playerMoney = playerMoney + bet;
+                computerMoney = computerMoney - bet;
             } 
             else if (comeOutRoll == 2 || comeOutRoll == 3 || comeOutRoll == 12) {
                 System.out.println("Craps! You lose.");
+                playerMoney = playerMoney - bet;
+                computerMoney = computerMoney + bet;
             } 
             else {
                 // If it's not a win or loss, it becomes the Point
@@ -98,11 +123,15 @@ public class JavaCraps {
                 // Check why the loop stopped to determine win or loss
                 if (currentRoll == point) {
                     System.out.println("You hit the point! You win!");
+                    playerMoney = playerMoney + bet;
+                    computerMoney = computerMoney - bet;
                 } else {
                     System.out.println("7 Out! You lose.");
+                    playerMoney = playerMoney - bet;
+                    computerMoney = computerMoney + bet;
                 }
-            }
-            
+            }            
+            System.out.println("Player: $" + playerMoney + " / Computor: $" + computerMoney);
             System.out.print("\nDo you want to play again? (yes/no): ");
             String response = input.nextLine();
             
