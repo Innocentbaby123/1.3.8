@@ -84,17 +84,17 @@ public class JavaCraps {
             int comeOutRoll = die1 + die2;
             System.out.println("You rolled a " + comeOutRoll);
             
+            // Step 6: true if the Pass (Roller) wins
+            boolean rollerWins;
             // TODO 3: If / Else If Statements
             // Write the logic to check for a Pass (7 or 11) or a Crap (2, 3, or 12)
             if (comeOutRoll == 7 || comeOutRoll == 11) {
-                System.out.println("Pass! You win the come out roll!");
-                playerMoney = playerMoney + bet;
-                computerMoney = computerMoney - bet;
+                System.out.println("Pass! The Roler wins the come out roll!");
+                rollerWins = true;
             } 
             else if (comeOutRoll == 2 || comeOutRoll == 3 || comeOutRoll == 12) {
-                System.out.println("Craps! You lose.");
-                playerMoney = playerMoney - bet;
-                computerMoney = computerMoney + bet;
+                System.out.println("Craps! The Roler loses.");
+                rollerWins = false;
             } 
             else {
                 // If it's not a win or loss, it becomes the Point
@@ -122,15 +122,23 @@ public class JavaCraps {
                 
                 // Check why the loop stopped to determine win or loss
                 if (currentRoll == point) {
-                    System.out.println("You hit the point! You win!");
-                    playerMoney = playerMoney + bet;
-                    computerMoney = computerMoney - bet;
+                    System.out.println("The Roler hit the point! Pass wins!");
+                    rollerWins = true;
                 } else {
-                    System.out.println("7 Out! You lose.");
-                    playerMoney = playerMoney - bet;
-                    computerMoney = computerMoney + bet;
+                    System.out.println("7 Out! Crap wins.");
+                    rollerWins = false;
                 }
             }            
+            // Pass wins go to the Roller, Crap and 7 Out wins go to the other side
+            if (rollerWins == roller.equals("Player")) {
+                playerMoney = playerMoney + bet;
+                computerMoney = computerMoney - bet;
+                System.out.println("You win the $" + (bet * 2) + " pot!");
+            } else {
+                playerMoney = playerMoney - bet;
+                computerMoney = computerMoney + bet;
+                System.out.println("The Computor wins the $" + (bet * 2) + " pot!");
+            }
             System.out.println("Player: $" + playerMoney + " / Computor: $" + computerMoney);
             System.out.print("\nDo you want to play again? (yes/no): ");
             String response = input.nextLine();
